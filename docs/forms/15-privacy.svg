@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img"><title>Privacy and permissions</title><desc>Photo retention off by default, processing disclosure and profile-data controls.</desc><defs><linearGradient id="stone" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#F2E9DA"/><stop offset="1" stop-color="#D2C2AE"/></linearGradient><linearGradient id="rack" x2="1" y2="1"><stop stop-color="#554D45"/><stop offset="1" stop-color="#232B27"/></linearGradient><filter id="soft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3"/></filter></defs><rect x="0" y="0" width="390" height="844" fill="#F9F7F1" rx="0"/>
+<text x="32" y="29" fill="#1E3029" font-size="13" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">9:41</text>
+<rect x="303" y="26" width="2.4" height="3" fill="#1E3029" rx="0.6"/>
+<rect x="307" y="24" width="2.4" height="5" fill="#1E3029" rx="0.6"/>
+<rect x="311" y="22" width="2.4" height="7" fill="#1E3029" rx="0.6"/>
+<rect x="315" y="20" width="2.4" height="9" fill="#1E3029" rx="0.6"/>
+<path d="M325 23q6-6 12 0m-9 2q3-3 6 0m-4 3h2" fill="none" stroke="#1E3029" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="343" y="20" width="19" height="10" fill="none" rx="2" stroke="#1E3029" stroke-width="1"/>
+<rect x="345" y="22" width="14" height="6" fill="#1E3029" rx="1"/>
+<rect x="363" y="23" width="2" height="4" fill="#1E3029" rx="1"/>
+<rect x="20" y="46" width="44" height="44" fill="#E8F0E7" rx="22"/>
+<g transform="translate(31 56) scale(1)">
+<path d="M15 5l-7 7 7 7" fill="none" stroke="#23493D" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="195" y="73" fill="#1E3029" font-size="14" font-weight="700" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="0">Profile</text>
+<text x="24" y="137" fill="#1E3029" font-size="32" font-weight="400" text-anchor="start" font-family="Georgia, serif" letter-spacing="0">Privacy &amp; permissions</text>
+<text x="24" y="165" fill="#57645D" font-size="14" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Choose what to share and what to keep.</text>
+<text x="24" y="230" fill="#57645D" font-size="11" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="1.6">PHOTOS</text>
+<rect x="24" y="247" width="342" height="61" fill="#FFFFFF" rx="13" stroke="#D9DFD6" stroke-width="1"/>
+<text x="37" y="270" fill="#1E3029" font-size="14" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Keep original profile photos</text>
+<text x="37" y="291" fill="#57645D" font-size="12" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Off · keep only what you choose</text>
+<text x="352" y="281" fill="#57645D" font-size="15" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" letter-spacing="0">Off</text>
+<rect x="24" y="317" width="342" height="61" fill="#FFFFFF" rx="13" stroke="#D9DFD6" stroke-width="1"/>
+<text x="37" y="340" fill="#1E3029" font-size="14" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Photo processing</text>
+<text x="37" y="361" fill="#57645D" font-size="12" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Review before any upload</text>
+<text x="352" y="351" fill="#57645D" font-size="15" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" letter-spacing="0">›</text>
+<text x="24" y="420" fill="#57645D" font-size="11" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="1.6">DEVICE ACCESS</text>
+<rect x="24" y="437" width="342" height="61" fill="#FFFFFF" rx="13" stroke="#D9DFD6" stroke-width="1"/>
+<text x="37" y="460" fill="#1E3029" font-size="14" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Camera permission</text>
+<text x="37" y="481" fill="#57645D" font-size="12" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Optional · choose photos or use lists</text>
+<text x="352" y="471" fill="#57645D" font-size="15" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" letter-spacing="0">›</text>
+<text x="24" y="551" fill="#57645D" font-size="11" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="1.6">YOUR DATA</text>
+<rect x="24" y="568" width="342" height="49" fill="#FFFFFF" rx="13" stroke="#D9DFD6" stroke-width="1"/>
+<text x="37" y="598" fill="#1E3029" font-size="14" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Review profile inputs</text>
+<text x="352" y="598" fill="#57645D" font-size="15" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" letter-spacing="0">›</text>
+<rect x="24" y="625" width="342" height="49" fill="#FFFFFF" rx="13" stroke="#D9DFD6" stroke-width="1"/>
+<text x="37" y="655" fill="#1E3029" font-size="14" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Export my data</text>
+<text x="352" y="655" fill="#57645D" font-size="15" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" letter-spacing="0">›</text>
+<rect x="24" y="682" width="342" height="49" fill="#FFFFFF" rx="13" stroke="#D9DFD6" stroke-width="1"/>
+<text x="37" y="712" fill="#803D36" font-size="14" font-weight="700" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">Delete profile data</text>
+<text x="352" y="712" fill="#57645D" font-size="15" font-weight="400" text-anchor="end" font-family="Arial, sans-serif" letter-spacing="0">›</text>
+<text x="24" y="778" fill="#57645D" font-size="12" font-weight="400" text-anchor="start" font-family="Arial, sans-serif" letter-spacing="0">You’ll see what will be removed before confirming.</text>
+<circle cx="0" cy="0" r="0.001" fill="#F9F7F1"/>
+<rect x="127" y="827" width="136" height="4" fill="#1E3029" rx="2"/></svg>

@@ -1,11 +1,59 @@
 # AI Stylist · Mobile UI/UX specification
-Status: Draft v0.1 · See [product requirements](prd.md) for decision rules and scope.
+Status: Visual baseline v0.3 · See [product requirements](prd.md) for decision rules and scope.
+
+## User workflow
+
+![AI Stylist shopping journey: six main actions, optional actions alongside them, and a loop to add another garment.](forms/user-workflow.svg)
+
+**Main path:** Today → use or choose a shopping target → add and review a garment → check it and save a match → review saved pieces → build and save a look.
+
+**Optional paths:** Set up the profile with a face and full-body photo or from the predefined lists; browse starter ideas; enter garment details manually; filter saved pieces or adjust a look. A user with an active target can go straight to **Add garment**. Unclear and offline checks stay drafts; a rejection is not saved unless the user chooses **Keep anyway**. Those exceptions stay out of automatic looks by default.
+
+## Final mobile mockups
+
+**Direction: Field Notes.** Warm paper, deep pine, quiet editorial headings and neutrally lit garment imagery. The examples use fictional data and original garment illustrations; production garment tiles show the user's actual photos. The 390 × 844 iPhone artboards are the visual baseline, not a requirement to fix the app to those dimensions.
+
+[Open the full mobile forms PDF](forms/AI%20Stylist%20-%20Final%20Mobile%20Forms.pdf)
+
+| Flow | Final forms |
+| --- | --- |
+| Start and profile | [S01 Today](forms/01-today.svg) · [S02 Profile setup](forms/02-profile-setup.svg) · [S03 Photo review](forms/03-photo-review.svg) · [S04 Profile review](forms/04-palette-fit.svg) · [S04 Manual picker](forms/04b-profile-picker.svg) · [S04 Inconclusive result](forms/04c-profile-uncertain.svg) |
+| Define a target | [S05 Explore](forms/05-explore.svg) · [S06 Target editor](forms/06-target-editor.svg) |
+| Scan in store | [S07 Camera](forms/07-camera.svg) · [S08 Review](forms/08-review.svg) · [S09 Checking](forms/09-checking.svg) · [S09 Offline](forms/09b-offline.svg) |
+| Decide | [S10 Matches](forms/10a-match.svg) · [S10 Doesn’t match](forms/10b-reject.svg) · [S10 Needs more info](forms/10c-uncertain.svg) |
+| Build looks | [S11 Pieces](forms/11-pieces.svg) · [S12 Looks](forms/12-looks.svg) · [S13 Look detail](forms/13-look-detail.svg) · [S14 Garment detail](forms/14-garment.svg) |
+| Privacy | [S15 Privacy and permissions](forms/15-privacy.svg) |
+
+### Profile setup sequence
+
+| Add two photos | Review and approve photo use | Confirm or adjust |
+| --- | --- | --- |
+| ![Add a face and a full-body photo](forms/02-profile-setup.svg) | ![Review and replace either photo before analysis](forms/03-photo-review.svg) | ![Confirm or edit both profile values](forms/04-palette-fit.svg) |
+
+### In-store decision sequence
+
+| Review | Decision | Output |
+| --- | --- | --- |
+| ![Review the photographed garment](forms/08-review.svg) | ![See why it matches the active target](forms/10a-match.svg) | ![Build looks with saved garments](forms/12-looks.svg) |
+
+### Visual handoff
+
+| Element | Visual direction |
+| --- | --- |
+| Colour | Paper background `#F9F7F1`, white cards `#FFFFFF`, ink `#1E3029`, pine action `#23493D`, muted text `#57645D`, soft border `#D9DFD6`. |
+| Type | Editorial serif for primary headings (usually 32 pt); system sans for UI (13–16 pt typical). Keep explanatory text readable when enlarged; nonessential eyebrow labels may wrap or yield. |
+| Layout | Start with 24 pt gutters, 8/12/16/24 pt spacing, 13–21 pt corner radii and 52 pt main actions. Keep system safe areas and minimum hit targets. Larger text should expand rows and scroll; never shrink text to fit. |
+| Decision signal | Check + sage means match; cross + clay means conflict; image icon + sand means needs info. Never use colour alone. Offline is a service state, not a verdict. |
+| Camera | Camera uses a dark surround and an oversized shutter; gallery and manual entry are visible. Photos are previewed before analysis; no checkout or purchase flow exists in this scope. |
+| Permissions | In S03, **Review photo use** leads to disclosure and explicit permission before off-device personal-image analysis. Choosing a photo is not upload consent. S15 retention is a separate choice and defaults to off. |
+
+These frames show the default and key alternate states. The screen contract remains authoritative for first use, empty collections, stale decisions, denied permissions, destructive confirmations and interruption recovery. A pending draft may have a missing slot even when another compatible piece is available; filling it requires a user action. No application behavior has been implemented or user-tested.
 
 ## Navigation and hierarchy
-- **Today:** active target card, continue draft if present, recent decisions and saved-look shortcuts. First visit offers “Create a target” and “Set up my palette.” Neither requires a photo.
+- **Today:** active target card, continue draft if present, recent decisions and saved-look shortcuts. First visit offers “Create a target” and “Set up my profile.” Neither requires a photo.
 - **Targets:** Explore and My targets. Opening a saved target shows **Brief / Pieces / Looks** within that target. Show the active target name and a group switcher; never mix items across targets without a separate check.
 - **Add garment:** persistent, labeled primary action on Today and target Pieces. Camera is a full-screen flow with explicit exit. One unambiguous primary action per step.
-- **Profile:** my palette and fit preferences, photo and privacy controls. Saved looks live under their target; show a Today shortcut so a shopper can retrieve one quickly.
+- **Profile:** color type and body shape, derived palette, and photo and privacy controls. Saved looks live under their target; show a Today shortcut so a shopper can retrieve one quickly.
 
 Avoid putting a feed ahead of scanning. Usual in-store path: open Today → Add garment → capture → result → Save or Retake. A user who already picked a target shouldn't have to pick it again for every garment. A result always names the target.
 
@@ -13,9 +61,9 @@ Avoid putting a feed ahead of scanning. Usual in-store path: open Today → Add 
 | Screen | Layout and visible content | Primary action, navigation and states |
 | --- | --- | --- |
 | **S01 Today / first use** | Active target name + style + occasion, large Add garment button, resumable draft, recent saved looks. On empty show a one-sentence example of the product. | Add garment. If no target, choose an existing target or create one inline before camera. Selecting another target changes future scans only. |
-| **S02 Profile setup** | Progress: colors → shapes and preferences → review. Explain why each optional detail helps. Offer manual, photo-assisted and skip next to each other. | Continue / Not now. Do not collect camera permissions until the user chooses a camera action. Back preserves local entries. |
-| **S03 Profile photo or manual entry** | Face prompt: daylight or even neutral light, no filter, avoid heavy shadows. Full-body prompt: user alone or crop to self, normal angle, no required body measurement or image. Manual color swatches have labels and custom text. Fit controls describe preferences, not ideal bodies. | Use photo, Retake, Type instead, Discard. Preview before analysis. Explain whether imagery leaves device. No default original-photo retention. |
-| **S04 My palette and fit** | Confirmed profile and inferred suggestions distinguishable. Palette shows labeled core, neutral and accent shades; neutral or mixed alternatives allowed. Each recommendation has a short “why.” | Edit or confirm. If changed, show affected targets needing recheck. Profile without data points to manual controls, not a lock screen. |
+| **S02 Profile setup** | Two image slots: **Face photo** and **Full-body photo**. Explain what each is used for. Tap an individual tile to use the system picker or camera; show added/missing state. | **Review photos** available only when both photos are present. **Set manually** opens S04 with the same predefined choices; **Not now** skips setup. No early permission prompt. |
+| **S03 Review photos** | Two labeled previews. Face: even daylight, no filter. Body: head to toe, camera straight on, no measurements. Crop, replace or remove either separately; return to S02 if needed. | **Review photo use** explains processing and retention; **Analyze photos** starts only after consent. Show cancellable progress. Denied consent, offline or service failure: retry or set manually without upload. No silent retry on reconnect. |
+| **S04 Review / edit profile** | Two tappable rows: **Color type** and **Body shape**, each labeled Suggested, Set by you, or Not set as appropriate. Show a short palette preview if type is known. Each row opens a single-select list defined in the [PRD](prd.md#profile-fields). | **Save profile** applies the values; Back does not save. An inconclusive result shows which photo to replace and lets the user pick manually or save just the other value. For later edits, show the recheck effect before saving. |
 | **S05 Explore** | Style and occasion filters displayed separately. Starter cards show three swatches, suggested silhouettes and example required slots; label these as ideas, not saved garments. | Use this idea → target editor. No selection also allows a custom brief. |
 | **S06 Target editor** | Title, style, occasion, constraints with Required / Preferred, palette choice and slots preview. Keep optional season/budget lower in view. | Save target / Set active. Before editing an existing brief, explain that past decisions will need recheck. Missing style or occasion gets a precise, inline field message. |
 | **S07 Capture** | Fullscreen viewfinder, target name, one-item guide, flash if available, shutter, gallery alternative, close. Clothing framing instructions: fill frame, lay flat where possible, avoid store lighting glare and other people. | Capture → crop/review; manual entry accessible without permission. No auto-shutter or auto-upload. |
@@ -30,7 +78,7 @@ Avoid putting a feed ahead of scanning. Usual in-store path: open Today → Add 
 
 ## Design for the shopping floor
 - Show **“Doesn't match: Elegant · Work”**, not “Bad for your body.” Sample reason: “The brief requires closed-toe shoes; these are open-toe.” For uncertainty: “This light makes navy and black hard to tell apart. Retake near a window or enter the color.” For positives: “The muted navy works with your palette, and the cut meets your work dress code.” Never assert fit from a hanger photo.
-- Place Save, Retry and Retake within thumb reach. Put user-entered and AI-suggested values in separately labeled sections; don't overwrite a correction. Provide a subtle but clear Saved confirmation, and show the actual destination group.
+- Place Save, Retry and Retake within thumb reach. Label AI suggestions and saved manual choices; don't overwrite a correction. Provide a subtle but clear Saved confirmation, and show the actual destination group.
 - Filters are multi-select within a facet, combined across facets. Show resilient empty states and “Clear filters.” Images are thumbnails for recovery, not the only visual description. Phone interruption preserves the decision context; background transitions should not leave a loading spinner permanently.
 - For cross-target review, show the active target verdict first and existing other decisions when requested. Add only on explicit Save. An existing item remains one piece, even if added to multiple groups. For “Keep anyway,” explain why it is a manual exception and its default exclusion from recommendations.
 
@@ -38,8 +86,9 @@ Avoid putting a feed ahead of scanning. Usual in-store path: open Today → Add 
 Use a quiet, editorial look that lets garment images and palette chips carry the color: neutral surfaces, legible type, one clear accent for important actions, and no green/red-only signals. Distinct icon + text for Match, Doesn't match, Needs info and Recheck. Make color chips accessible by hue name and role, not by appearance only. Use a single-column layout on narrow phones, adapt to large text without clipping, and keep reading and focus order consistent. Working targets: 44 × 44 pt touch areas on iOS, 48 × 48 dp on Android; 4.5:1 normal text contrast. Test with screen reader, dynamic type and reduced motion. No gesture-only essential actions. No animation hides completion, rejection or camera permissions. See [PRD](prd.md) for the privacy and acceptance rules.
 
 ## Prototype and handoff checks
+- **Flow 0 · Profile:** Add a face and full-body photo, review permission, confirm suggestions and adjust each from its list. Test missing photo, inconclusive result, manual-only setup, and reanalysis after a manual correction.
 - **Flow 1 · Explore → target:** Try with no photos; discover the difference between Elegant (style) and Work (occasion), and make one dress-code requirement explicit.
 - **Flow 2 · Shop → decision:** From the home screen photograph a garment, correct its color, and save it or understand a rejection. Test low light, multi-garment frame, declined camera permission and offline interruption.
 - **Flow 3 · Pieces → looks:** Build separates and a one-piece variant with real captured items. Test unknown price, no shoes, swap, manual exception and a garment included in two targets with different decisions.
-- **Flow 4 · Recheck → privacy:** Update a preference, recheck an existing garment, and remove a source photo without erasing unrelated manually entered data.
-- Measure with observation, not invented targets: whether users can complete the four flows, can state why an item was rejected, can find a saved group, and can tell why an outfit is partial. Review mobile designs and test these transitions before choosing a stack or building code.
+- **Flow 4 · Recheck → privacy:** Update a profile value, recheck an existing garment, and remove a source photo without erasing unrelated manually entered data.
+- Measure with observation, not invented targets: whether users can complete the flows, can state why an item was rejected, can find a saved group, and can tell why an outfit is partial. Review mobile designs and test these transitions before choosing a stack or building code.
