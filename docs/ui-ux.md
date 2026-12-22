@@ -3,6 +3,14 @@ Status: Visual baseline v0.3 · See [product requirements](prd.md) for decision 
 
 ## User workflow
 
+[Open the interactive workflow](workflow.html) · [First visit](workflow.html#S01e) · [Reference photos](workflow.html#P01) · [In-store check](workflow.html#S09) · [Purchase review](workflow.html#P09) · [Journey map](workflow.html#map)
+
+In the **State explorer**, select an action or a highlighted area on the current form to preview its effect. Follow the arrow or the destination screen to move. A loop stays on the form and shows example feedback. Dashed connectors indicate system outcomes. Use the expand buttons for a larger view of either screen.
+
+The **Journey map** shows selected paths through the same states. Each arrow opens the corresponding action in the explorer. Original forms use the SVGs below. **Spec sketches** illustrate steps described in the screen contract. **Proposals** illustrate alternatives from the [UX review](ux-review.md). Sketches and sample responses are discussion aids. Screen data is illustrative and does not carry forward as a live shopping session.
+
+Use **Copy link** to refer to a particular action or cite the state ID and action name. Local file links depend on the same folder path. **Notes** are per screen and stay in the current browser when storage is available. Export them as Markdown to share the discussion. The page works offline with its adjacent `forms/` and `workflow/` folders.
+
 ![AI Stylist shopping journey: six main actions, optional actions alongside them, and a loop to add another garment.](forms/user-workflow.svg)
 
 **Main path:** Today → use or choose a shopping target → add and review a garment → check it and save a match → review saved pieces → build and save a look.

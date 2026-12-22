@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Stylist · Workflow review</title>
+  <link rel="stylesheet" href="workflow/style.css">
+  <script defer src="workflow/states.js"></script>
+  <script defer src="workflow/forms.js"></script>
+  <script defer src="workflow/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <button class="icon menu" id="toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Screen index" data-icon="menu"></button>
+    <a class="brand" href="#S01"><span class="logo" data-icon="hanger"></span>AI Stylist</a>
+    <span class="project">Workflow review</span>
+    <nav aria-label="Views" class="tabs">
+      <a id="explorer" href="#S01"><i data-icon="branch"></i>State explorer</a>
+      <a id="journeys" href="#map"><i data-icon="map"></i>Journey map</a>
+    </nav>
+    <button id="notes" class="quiet"><i data-icon="note"></i>Notes<span id="count"></span></button>
+  </header>
+  <div class="workspace">
+    <div id="shade" hidden></div>
+    <aside id="sidebar" aria-label="Screen index">
+      <label class="search"><i data-icon="search"></i><input id="find" type="search" autocomplete="off" placeholder="Find a screen or action" aria-label="Search by screen, ID or action"></label>
+      <div id="index"></div>
+      <div class="key">
+        <span><i class="mark original"></i>Original form</span>
+        <span><i class="mark sketch"></i>Spec sketch</span>
+        <span><i class="mark proposal"></i>Proposal</span>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <noscript>Enable JavaScript to explore transitions. The original forms are linked in <a href="ui-ux.md">the UI specification</a>.</noscript>
+    </main>
+  </div>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="dialog-bar"><strong id="zoom-title"></strong><button class="icon" data-close data-icon="close" aria-label="Close preview"></button></div>
+    <div id="large"></div><div id="source"></div>
+  </dialog>
+  <dialog id="memo" aria-labelledby="memo-title">
+    <div class="dialog-bar"><h2 id="memo-title">Review notes</h2><button class="icon" data-close data-icon="close" aria-label="Close notes"></button></div>
+    <div class="memo-body">
+      <h3 id="memo-state"></h3><p id="prompt"></p>
+      <textarea id="entry" rows="6" placeholder="What should change on this screen?" aria-label="Notes for this screen"></textarea>
+      <p class="small" id="persist"></p>
+      <div class="note-actions"><button id="export" class="quiet"><i data-icon="download"></i>Export all notes</button><button data-close class="primary">Done</button></div>
+      <div id="other"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

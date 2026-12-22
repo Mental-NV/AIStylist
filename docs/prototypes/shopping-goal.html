@@ -1,0 +1,340 @@
+<div id="stylist-trip" class="viz-dotted-background">
+  <section class="trip-phone" aria-label="AI Stylist shopping prototype">
+    <header>
+      <strong><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6a2.5 2.5 0 1 1 3.4 2.3Q12 9 12 11L2 17q-1 2 1 2h18q2 0 1-2l-10-6"/></svg> AI Stylist</strong>
+      <span>Sample trip</span>
+    </header>
+    <div id="trip-page" aria-live="polite"></div>
+  </section>
+</div>
+<style>
+  #stylist-trip {
+    --paper:light-dark(#f9f7f1,#1b2420); --ink:light-dark(#1e3029,#f2f1e7);
+    --pine:light-dark(#23493d,#b3dec7); --on-pine:light-dark(#fff,#183a2e);
+    --muted:light-dark(#54635b,#becbc3); --line:light-dark(#d5dcd3,#485a50);
+    --panel:light-dark(#fff,#25332c); --soft:light-dark(#e4eee4,#304c3e);
+    --warn:light-dark(#f3e5d3,#523828); --rust:light-dark(#7d421d,#ffdbb0);
+    display:grid; justify-items:center; padding:16px 0; color:var(--ink);
+    font: 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  #stylist-trip * {box-sizing:border-box}
+  #stylist-trip .trip-phone {width:min(100%,390px);min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:14px clamp(14px,4%,22px) 20px;box-shadow:0 6px 26px #14271e12}
+  #stylist-trip header,#stylist-trip header strong,#stylist-trip .between,#stylist-trip .pair,#stylist-trip .item {display:flex;align-items:center;gap:8px}
+  #stylist-trip header,#stylist-trip .between {justify-content:space-between}
+  #stylist-trip header {padding:2px 0 13px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+  #stylist-trip header strong {color:var(--pine);font: bold 18px Georgia,serif}
+  #stylist-trip #trip-page {display:grid;gap:12px;padding-top:16px;overflow-wrap:anywhere;grid-template-columns: minmax(0,1fr)}
+  #stylist-trip h2 {font:normal 30px/1.08 Georgia,serif;letter-spacing:-.7px;color:var(--ink);margin:0;text-wrap:balance}
+  #stylist-trip p {color:var(--muted);margin:0}
+  #stylist-trip small {display:block;font-size:13px;color:var(--muted);font-weight:400}
+  #stylist-trip .cap {color:var(--pine);font-size:12px;letter-spacing:1.4px;font-weight:650;text-transform:uppercase}
+  #stylist-trip button,#stylist-trip input,#stylist-trip select {min-height:48px;min-width:0;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
+  #stylist-trip button {font-weight:600;color:var(--pine)}
+  #stylist-trip button.primary {background:var(--pine);color:var(--on-pine);border:0;min-height:52px}
+  #stylist-trip button.quiet {background:transparent;border:0;padding:6px}
+  #stylist-trip button[aria-pressed=true] {border-color:var(--pine);background:var(--soft)}
+  #stylist-trip button:active {transform:translateY(1px)}
+  #stylist-trip select,#stylist-trip input[type=number]{font-weight:400;display:block;font-size:16px;width:100%;margin-top:5px;padding:8px}
+  #stylist-trip label {font-size:14px;font-weight:600}
+  #stylist-trip .check {display:flex;align-items:center;gap:9px;min-height:48px}
+  #stylist-trip input[type=checkbox] {width:20px;height:20px;min-height:20px;flex-shrink:0;margin:0;accent-color:var(--pine)}
+  #stylist-trip .pair>* {flex:1;min-width:0}
+  #stylist-trip .pair {align-items:stretch}
+  #stylist-trip .pair .quiet:first-child {flex:0 0 30%}
+  #stylist-trip .between {text-align:left}
+  #stylist-trip .art {display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;background:linear-gradient(130deg,#efe8db,#ddd0ba)}
+  #stylist-trip .art svg {width:100%;height:auto;max-height:180px;display:block}
+  #stylist-trip .art.hero {background:linear-gradient(130deg,#ede5d7,#d7c6ae)}
+  #stylist-trip .pair .art {margin-bottom:6px;border-radius:9px}
+  #stylist-trip .pair .art svg {max-height:86px}
+  #stylist-trip .item {text-align:left;gap:12px;width:100%}
+  #stylist-trip .item .art {width:64px;flex-shrink:0;border-radius:9px}
+  #stylist-trip .item .art svg {height:58px}
+  #stylist-trip .item .tail {margin-left:auto;min-width:min-content;overflow-wrap:normal;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+  #stylist-trip .panel,#stylist-trip .note {display:grid;gap:6px;padding:13px;border-radius:15px}
+  #stylist-trip .panel {background:var(--panel);border:1px solid var(--line)}
+  #stylist-trip .note {background:var(--soft);color:var(--pine)}
+  #stylist-trip .warn {background:var(--warn);color:var(--rust)}
+  #stylist-trip .drop {border:1.5px dashed var(--muted);background:transparent}
+  #stylist-trip .local {display:flex;flex-wrap:wrap;gap:8px}
+  #stylist-trip .local button {padding:4px;display:flex;align-items:center;gap:6px}
+  #stylist-trip .local img {height:52px;width:50px;border-radius:8px;object-fit:cover}
+  #stylist-trip .palette {display:flex;gap:4px}
+  #stylist-trip .palette i {width:22px;height:22px;border-radius:50%;border:1px solid #806c5859}
+  #stylist-trip .receipt {border-top:1px solid var(--line);padding-top:10px;font-variant-numeric:tabular-nums}
+  #stylist-trip .receipt b {color:var(--pine)}
+  #stylist-trip .faint {font-size:13px;text-align:center;color:var(--muted)}
+  @media(max-width:360px) {
+    #stylist-trip .trip-phone {padding:12px}
+    #stylist-trip .pair.wrap {display:grid;grid-template-columns:1fr}
+    #stylist-trip .item {gap:6px}
+    #stylist-trip .item .art {width:46px}
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('stylist-trip');
+  const page = root.querySelector('#trip-page');
+  const clothes = {
+    shirt: {name:'Navy shirt', slot:'Top', price:3490, size:'M', detail:'The crisp collar and straight cut echo a tailored look.'},
+    chinos: {name:'Espresso chinos', slot:'Bottom', price:5290, size:'32', detail:'A straight leg works with a tucked shirt or an easy layer.'},
+    derbies: {name:'Dark derbies', slot:'Shoes', price:6990, size:'42', detail:'The closed toe and clean finish work with tailored separates.'},
+    loafers: {name:'Brown loafers', slot:'Shoes', price:5490, size:'42', detail:'A closed toe and a clean line make these easy to dress up.'},
+    sandals: {name:'Tan sandals', slot:'Shoes', price:3900, size:'42', detail:'Open toes give the outfit a more relaxed feel.'}
+  };
+  const palettes = {
+    Spring:['Apricot, ivory, mint','#efad76','#fff2ce','#75bda4'],
+    Summer:['Rose, blue, mauve','#c78391','#7d9bb9','#ad93aa'],
+    Autumn:['Ivory, teal, espresso','#f2e5ca','#416a65','#483831'],
+    Winter:['Berry, navy, ice','#a62f52','#324967','#deeff4']
+  };
+  const ink = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const drawings = {
+    shirt:'<path fill="#405871" stroke="#283e54" d="M51 9h28l9 6 19 9 14 82-17 4-14-55 2 71H38l2-71-14 55-17-4 14-82 19-9Z"/><path fill="#31475f" d="M51 9l14 17L79 9l9 6-10 21-13-10-13 10-10-21z"/><path '+ink+' stroke="#263b50" d="M64 26v99m4-99v99M39 54l3 64m47-64-2 64M51 9l14 17L79 9M76 45h11v13l-6 4-5-4z"/><path stroke="#b3bfca" stroke-width="2.5" stroke-dasharray="1 13" d="M66 31v87"/>',
+    chinos:'<path fill="#55443c" stroke="#352924" d="M32 8h66l7 119H75L65 47l-10 80H25z"/><path '+ink+' stroke="#322a26" d="M32 17h66 M65 17v29 M50 18l-16 21m46-21 16 21M25 121h30m20 0h30 M40 9v9m50-9v9"/><path '+ink+' stroke="#746159" d="M44 40l-4 78m45-78 5 78"/><circle cx="65" cy="12" r="2" fill="#bda37c"/>',
+    derbies:[0,34].map(y=>'<g transform="translate(0 '+y+')"><path fill="#322f2c" d="M9 61q0-12 20-16l28-7 19-17q11 0 16 12l23-1q6 8 3 33H91l-2-5H63q-30 11-54 1z"/><path '+ink+' stroke="#867767" stroke-width="1.6" d="M10 58q24 7 52-3h56M41 43q10 3 12 10m7-16 9 6m-2-11 9 6m-2-11 9 6"/></g>').join(''),
+    sandals:[0,48].map(y=>'<g transform="translate(0 '+y+') rotate(-8 65 35)"><rect x="11" y="23" width="109" height="40" rx="20" fill="#cfa77e" stroke="#806047" stroke-width="2"/><path d="M32 22h19l9 42H41zm31 0h18l8 42H70z" fill="#95643d"/><path d="M33 32h19m13 0h18" stroke="#f2cd84" stroke-width="5"/></g>').join(''),
+    jacket:'<path fill="#ad815c" stroke="#866247" d="M46 9h38l23 13 14 91-18 2-12-60 5 72H34l5-72-12 60-18-2 14-91Z"/><path fill="#faf2e2" d="M48 9h34L65 78z"/><path fill="#946744" d="M48 9l17 69-26-43 7-4-10-5zm34 0L65 78l26-43-7-4 10-5z"/><path '+ink+' stroke="#694731" d="M65 78v49 M40 90h16m18 0h16"/><circle cx="69" cy="82" r="2.5" fill="#3d322b"/>'
+  };
+  drawings.loafers=drawings.derbies.replaceAll('#322f2c','#774934').replaceAll('#867767','#c49367').replaceAll('m7-16 9 6m-2-11 9 6m-2-11 9 6','m7-16 10 12m-5-17 10 12');
+  function art(key) {
+    const outfit = key==='hero' || key==='cut' || key==='colours';
+    const top = key==='colours' ? drawings.shirt.replace('#405871','#42716b') : key==='hero' ? drawings.shirt : drawings.jacket;
+    const scene = '<g transform="translate(106 8) rotate(6 60 80) scale(1.18)">'+drawings.chinos+'</g>'+
+      '<g transform="translate(6 12) rotate(-8 70 70) scale(1.08)">'+top+'</g>'+
+      '<g transform="translate(205 64) rotate(-20 54 46) scale(.83)">'+drawings.derbies+'</g>';
+    return '<span class="art '+key+'"><svg viewBox="0 0 '+(outfit?'320 178':'130 136')+'" aria-hidden="true"><g style="filter:drop-shadow(1px 5px 3px #46352533)">'+(outfit?scene:drawings[key])+'</g></svg></span>';
+  }
+  const cash = n=>n===null?'Price unknown':'₽'+n.toLocaleString('en-US');
+  const button = (action,text,kind='',extra='')=>'<button type="button" class="cursor-interaction '+kind+'" data-action="'+action+'" '+extra+'>'+text+'</button>';
+  const pair = (a,b)=>'<div class="pair">'+a+b+'</div>';
+  const heading = (hint,title)=>'<div class="cap">'+hint+'</div><h2>'+title+'</h2>';
+  const note = (text,warn=false)=>'<div class="note'+(warn?' warn':'')+'">'+text+'</div>';
+  const select = (field,label,options,value)=>'<label>'+label+'<select data-field="'+field+'">'+options.map(o=>'<option'+(value===o?' selected':'')+'>'+o+'</option>').join('')+'</select></label>';
+  const check = (key,label,on)=>'<label class="check cursor-interaction"><input type="checkbox" data-field="'+key+'" '+(on?'checked':'')+'>'+label+'</label>';
+  const amount = (label,value)=>'<label>'+label+'<input type="number" inputmode="numeric" min="1" step="1" max="9999999" value="'+value+'"></label>';
+  const item = (id,detail='',tail='›')=>art(id)+'<span>'+clothes[id].name+'<small>'+detail+'</small></span><span class="tail">'+tail+'</span>';
+  const slots = ['Top','Bottom','Shoes'];
+  const styles = ['Elegant','Smart casual'];
+  const occasions = ['Work','Date'];
+  const goal = (style,limit,closed)=>({style,limit,closed,items:{},fit:false,saved:false});
+  const initial = {
+    screen:'start', palette:'Not set', active:'Work', checking:'Work', chosen:'shirt', pending:false,
+    goals:{Work:goal('Elegant',16000,true),Date:goal('Smart casual',null,false)},
+    created:false, cut:false, colours:false, bought:{}, prices:{}, filterStyle:'All', filterOccasion:'All'
+  };
+  let state = structuredClone(initial);
+  const localPhotos = [];
+  const current = ()=>state.goals[state.active];
+  const name = key=>state.goals[key].style+' · '+key;
+  const price = id=>Object.hasOwn(state.prices,id)?state.prices[id]:clothes[id].price;
+  const total = ids=>ids.reduce((sum,id)=>sum+(price(id)??0),0);
+  const subtotal = ids=>cash(total(ids))+(ids.some(id=>price(id)===null)?' known':'');
+  const pieces = g=>slots.map(slot=>g.items[slot]).filter(Boolean);
+  const matches = (id,g)=>id!=='sandals' || !g.closed;
+  const other = key=>key==='Work'?'Date':'Work';
+  const coloursLink = ()=>button('palette','My colours · '+state.palette,'quiet');
+  const home = ()=>state.created?'look':'start';
+  function start() {
+    return heading('First visit','What are you shopping for?')+art('hero')+
+      '<p>Bring a look you like or start with a piece you’ve found in store.</p>'+
+      button('goal','Set a shopping goal','primary')+button('pick','Check a piece')+coloursLink()+
+      '<small class="faint">Sample items and suggestions · No camera or uploads</small>';
+  }
+  function palette() {
+    return heading('Optional','Choose your colours')+'<p>Pick a colour type you already know. You can shop without one.</p>'+
+      Object.entries(palettes).map(([key,[label,...list]])=>button('palette-'+key,'<span>'+key+'<small>'+label+'</small></span><span class="palette">'+list.map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>','between','aria-pressed="'+(key===state.palette)+'"')).join('')+
+      button('palette-Not set','Skip colour advice')+button('return','Back','quiet');
+  }
+  function setup() {
+    const g=current();
+    const sample = (key,text)=>button('ref-'+key,art(key)+(state[key]?'✓ ':'')+text,'','aria-pressed="'+state[key]+'" draggable="true"');
+    return heading('New goal','Add inspiration')+
+      '<p>Pick details you like or just choose a style.</p>'+
+      pair(sample('cut','Tailoring'),sample('colours','Colours'))+
+      button('photo','＋ Pick or drop reference photos','drop')+'<input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>'+
+      (localPhotos.length ? '<div class="local">'+localPhotos.map((url,i)=>button('remove-'+i,'<img src="'+url+'" alt="Reference '+(i+1)+'"> ×','','aria-label="Remove reference '+(i+1)+'"')).join('')+'</div><small>Local preview only. Choose the style yourself.</small>' : '')+
+      (state.cut||state.colours?'<small>Suggested · '+[state.cut?'Straight cut':'',state.colours?'Muted tones':''].filter(Boolean).join(' · ')+'</small>':'')+
+      '<div class="pair wrap">'+select('occasion','Occasion',occasions,state.active)+select('style','Style',styles,g.style)+'</div>'+
+      '<div class="panel">'+check('closed','Closed-toe shoes required',g.closed)+amount('Outfit limit in ₽ · optional',g.limit??'')+'</div>'+
+      button('create','Save '+name(state.active),'primary')+button('cancel','Back','quiet');
+  }
+  function pick() {
+    const ids=Object.keys(clothes);
+    if(state.created) ids.sort((a,b)=>Number(!!current().items[clothes[a].slot])-Number(!!current().items[clothes[b].slot]));
+    return heading(state.created?name(state.active):'First check','Check a piece')+
+      '<p>Choose a sample photo from the rail.</p>'+
+      ids.map(id=>button('pick-'+id,item(id,clothes[id].slot+' · '+cash(price(id))),'item')).join('')+
+      button('home','Back','quiet');
+  }
+  function review() {
+    const id=state.chosen, limit=state.goals[state.checking].limit;
+    return heading(name(state.checking),clothes[id].name)+art(id)+
+      '<p>Sample photo · '+clothes[id].slot+' · Size '+clothes[id].size+'</p>'+
+      amount('Tag price in ₽'+(limit===null?' · optional':' · needed for your limit'),state.tag??'')+
+      (state.prices[id]!=null?'<small>Saved item · Same price for both goals.</small>':'')+
+      '<div role="alert" hidden></div>'+button('check','Check match','primary')+button('pick','Choose a different photo','quiet');
+  }
+  function result() {
+    const id=state.chosen, g=state.goals[state.checking], piece=clothes[id], ok=matches(id,g);
+    const paletteText = state.palette==='Not set'?'Personal colours unchecked.':id==='shirt'?
+      ({Autumn:'Try a softer navy with your Autumn colours.',Winter:'Navy echoes your Winter palette.',Summer:'The muted blue echoes your Summer palette.',Spring:'Try a brighter blue near your face.'})[state.palette]:
+      'Worn away from your face, the colour has less impact on your palette.';
+    const advice = state.checking===state.source && state.cut && id==='shirt'?'The structured collar echoes the tailoring you picked.':
+      state.checking===state.source && state.colours && id==='chinos'?'The soft brown echoes your muted reference.':piece.detail;
+    const next=other(state.checking), existing=g.items[piece.slot];
+    const others=pieces(g).filter(k=>clothes[k].slot!==piece.slot);
+    const excess=g.limit===null?0:total(others)+state.tag-g.limit;
+    const swap=existing && existing!==id;
+    const action=swap?'Replace '+clothes[existing].name+' in '+state.checking:'Save to '+state.checking;
+    const styleHint = g.style==='Elegant'?'Tuck it in for a clean, elegant line.':'Roll the sleeves for a relaxed look.';
+    const context = id==='shirt' ? styleHint :
+      id==='sandals' && g.style==='Elegant'?'Less formal than your elegant style.':'';
+    return heading(name(state.checking),ok?(excess>0?'Over budget':'Worth trying on'):'Skip for '+state.checking)+
+      '<div class="panel"><div class="item">'+item(id,piece.slot,cash(state.tag))+'</div></div>'+
+      note(ok?advice:'These sandals are open. Your '+state.checking+' goal requires closed toes.',!ok)+
+      (ok?'<p>'+context+' '+paletteText+'</p><small>Try it on to check fit.</small>':'<p>This pair stays out of your '+state.checking+' looks.</p>')+
+      (ok&&excess>0?note('This combination would be '+cash(excess)+' over budget.',true):'')+
+      (ok&&swap&&g.saved?'<small>Replacing this pair will reopen the saved look for review.</small>':'')+
+      (ok&&excess>0?button('pick','Check a different piece','primary')+button('save',swap?action:'Keep in draft'):
+        ok?button('save',action,'primary')+button('pick','Check a different piece','quiet'):button('pick','Check another pair','primary'))+
+      button('also','Check for '+next)+button('review','Edit details','quiet');
+  }
+  function look() {
+    const g=current(), ids=pieces(g), cost=total(ids), full=ids.length===3;
+    const balance=g.limit===null?null:g.limit-cost, over=balance!==null && balance<0;
+    const missing=slots.filter(slot=>!g.items[slot]);
+    const todo=ids.filter(id=>!state.bought[id]);
+    const next=missing[0]==='Shoes' && g.closed?'closed-toe shoes':({Top:'a top',Bottom:'bottoms',Shoes:'shoes'})[missing[0]];
+    const suggestion=over?cash(-balance)+' over budget. Try swapping a piece.':
+      !full?'Find '+next+(balance!==null && missing.length===1?' up to '+cash(balance):'')+'.':
+      g.fit?(todo.length?'Ready to buy · '+todo.length+' left':'Everything bought'):'Check size and fit in store.';
+    const line = id=>{
+      const size='Size '+clothes[id].size+' · Rail A';
+      if(!g.saved) return '<div class="item">'+item(id,size,cash(price(id)))+'</div>';
+      const bought = state.bought[id];
+      return '<label class="item check cursor-interaction"><input type="checkbox" data-field="bought-'+id+'" '+(bought?'checked':'')+' aria-label="Bought '+clothes[id].name+'">'+
+        item(id,bought?'Bought':size,cash(price(id)))+'</label>';
+    };
+    return heading(over?'Draft look':g.saved?'Saved look':'Shopping for',name(state.active))+
+      (state.message?note(state.message):'')+
+      (ids.length?'<div class="panel"><div class="between"><strong>'+(full?'Complete outfit':ids.length+' of 3 pieces')+'</strong><b>'+subtotal(ids)+'</b></div>'+
+        (g.saved?'<small>Tick each item when bought.</small>':'')+ids.map(line).join('')+
+        (g.saved?'<div class="between receipt"><b>Still to buy</b><b>'+subtotal(todo)+'</b></div>':'')+
+        (g.limit!==null && !over?'<small>'+cash(balance)+' left of '+cash(g.limit)+'</small>':'')+'</div>':
+        art('hero')+'<small>Example outfit · No saved pieces yet</small>')+
+      note(suggestion,over)+
+      (full&&!over?check('fit','I checked sizes and fit',g.fit)+
+        (g.saved?'':button('saveLook','Save look','primary')):'')+
+      button('pick',full?'Check another piece':ids.length?'Check next piece':'Check a piece',full&&!over?'':'primary')+
+      pair(button('goals','Goals','quiet'),coloursLink());
+  }
+  function goals() {
+    const found=occasions.filter(k=>(state.filterStyle==='All'||state.goals[k].style===state.filterStyle)&&(state.filterOccasion==='All'||k===state.filterOccasion));
+    return heading('Shopping goals','Find a look')+'<div class="pair wrap">'+select('filterOccasion','Occasion',['All',...occasions],state.filterOccasion)+select('filterStyle','Style',['All',...styles],state.filterStyle)+'</div>'+
+      (found.length?found.map(k=>button('shop-'+k,'<span>'+name(k)+'<small>'+(state.goals[k].saved?'Saved look':pieces(state.goals[k]).length+' pieces')+' · '+(k===state.active?'Active':k===state.source?'Your goal':'Sample goal')+'</small></span><span>Shop ›</span>','between')).join(''):
+        '<p>No goals match both filters.</p>'+button('clear','Clear filters'))+
+      button('home','Back to '+state.active,'quiet');
+  }
+  const screens={start,palette,goal:setup,pick,review,result,look,goals};
+  function render() {
+    page.innerHTML=screens[state.screen]();
+    if(state.screen==='review' && state.prices[state.chosen]!=null) page.querySelector('input').readOnly=true;
+  }
+  function show(screen,focus) {
+    state.screen=screen;
+    render();
+    if(focus) page.querySelector('[data-field="'+focus+'"]')?.focus({preventScroll:true});
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:state}).catch(()=>{});
+  }
+  function restore(snapshot) {
+    const prev=snapshot?.privateContent;
+    if(prev && Object.hasOwn(screens,prev.screen) && prev.goals?.Work && prev.goals?.Date && occasions.includes(prev.active)) state=prev;
+    render();
+  }
+  function clearImages() {
+    localPhotos.splice(0).forEach(url=>URL.revokeObjectURL(url));
+  }
+  function addImages(files) {
+    for (const f of files) if(['image/jpeg','image/webp','image/png'].includes(f.type)) localPhotos.push(URL.createObjectURL(f));
+    render();
+    if(!localPhotos.length) page.querySelector('.drop').textContent='Choose a JPG, PNG or WebP';
+  }
+  page.addEventListener('dragstart',e=>{
+    const ref=e.target.closest('[data-action^="ref-"]');
+    if(ref) e.dataTransfer.setData('text/plain',ref.dataset.action);
+  });
+  page.addEventListener('dragover',e=>e.preventDefault());
+  page.addEventListener('drop',e=>{
+    e.preventDefault();
+    if(state.screen!=='goal') return;
+    const key=e.dataTransfer.getData('text/plain');
+    if(key==='ref-cut'||key==='ref-colours') {state[key.slice(4)]=true;show('goal')}
+    else addImages(e.dataTransfer.files);
+  });
+  page.addEventListener('input',e=>{
+    if(state.screen==='goal' && e.target.type==='number') current().limit=e.target.valueAsNumber||null;
+  });
+  page.addEventListener('change',e=>{
+    const el=e.target, key=el.dataset.field;
+    if(el.type==='file') return addImages(el.files);
+    if(!key) return;
+    if(key==='occasion') state.active=el.value;
+    if(key==='style') current().style=el.value;
+    if(key==='closed'||key==='fit') current()[key]=el.checked;
+    if(key==='filterStyle'||key==='filterOccasion') state[key]=el.value;
+    if(key.startsWith('bought-')) state.bought[key.slice(7)]=el.checked;
+    show(state.screen,key);
+  });
+  page.addEventListener('click',e=>{
+    const el=e.target.closest('button');
+    if(!el) return;
+    const [action,value]=el.dataset.action.split('-');
+    const field=page.querySelector('input[type=number]');
+    state.message='';
+    switch(action) {
+      case 'photo': page.querySelector('input[type=file]').click();return;
+      case 'remove': URL.revokeObjectURL(localPhotos.splice(+value,1)[0]);render();return;
+      case 'ref': state[value]=!state[value];show('goal');return;
+      case 'palette':
+        if(!value) {show('palette');return}
+        state.palette=value;show(home());return;
+      case 'return':case 'home': show(home());return;
+      case 'cancel': clearImages();show(state.pending?'pick':'start');return;
+      case 'create':
+        if(!field.reportValidity()) return;
+        state.created=true;state.source=state.checking=state.active;clearImages();
+        show(state.pending?'review':'look');return;
+      case 'pick':
+        if(!value) {show('pick');return}
+        state.chosen=value;state.tag=price(value);state.checking=state.active;state.pending=!state.created;
+        show(state.created?'review':'goal');return;
+      case 'check':
+        if(!field.reportValidity()) return;
+        if(!field.value && state.goals[state.checking].limit!==null) {
+          const alert=page.querySelector('[role=alert]');
+          alert.hidden=false;alert.textContent='Enter the price to check your outfit limit.';
+          field.focus();return;
+        }
+        state.tag=field.value?field.valueAsNumber:null;show('result');return;
+      case 'also':
+        state.checking=other(state.checking);
+        show(state.tag===null&&state.goals[state.checking].limit!==null?'review':'result');return;
+      case 'save': {
+        const id=state.chosen, g=state.goals[state.checking], slot=clothes[id].slot;
+        if(g.items[slot]!==id) {g.fit=false;g.saved=false}
+        g.items[slot]=id;state.prices[id]=state.tag;
+        const draft=g.limit!==null && total(pieces(g))>g.limit;
+        state.message=clothes[id].name+(draft?' kept in draft for ':' saved to ')+state.checking+'.'+(state.active!==state.checking?' Still shopping for '+state.active+'.':'');
+        show('look');return;
+      }
+      case 'saveLook': current().saved=true;show('look');return;
+      case 'shop': state.active=value;show('look');return;
+      case 'clear': state.filterStyle=state.filterOccasion='All';show('goals');return;
+      default:show(action);
+    }
+  });
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',e=>{if(e.detail.globals?.widgetState) restore(e.detail.globals.widgetState)});
+})();
+</script>
